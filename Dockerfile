@@ -13,7 +13,6 @@ COPY . .
 # База лежит на постоянном томе, смонтированном в /data
 ENV DATA_DIR=/data
 ENV PORT=3000
-VOLUME ["/data"]
 EXPOSE 3000
 
 # node:sqlite требует флага --experimental-sqlite
