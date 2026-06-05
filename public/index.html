@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jura Links</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#06223f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Jura Links</h1>
+        <div class="sub">Короткие ссылки · QR · аналитика
+          <span class="live"><span class="dot"></span>online</span>
+        </div>
+      </div>
+    </div>
+    <div class="base mono" id="baseUrl">—</div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" placeholder="Поиск по слагу, названию, городу…" />
+    </div>
+    <button class="btn btn-primary" id="addBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+      Создать ссылку
+    </button>
+  </div>
+
+  <div class="card"><div class="table-scroll"><table>
+    <thead><tr>
+      <th>Ссылка</th><th>Название</th><th>Описание материала</th>
+      <th>Город</th><th>Вид материала</th><th>QR</th><th>Переходов</th><th>Действия</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</div>
+
+<!-- Create modal -->
+<div class="overlay" id="createOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2>Новая ссылка</h2><div class="msub">короткая ссылка и QR создадутся автоматически</div></div>
+      <button class="close" data-close="createOverlay">✕</button>
+    </div>
+    <div class="field"><label>Целевой URL *</label><input class="inp" id="f_url" placeholder="https://jura.tj/app" /></div>
+    <div class="grid2">
+      <div class="field"><label>Slug (необязательно)</label><input class="inp" id="f_slug" placeholder="авто, если пусто" /></div>
+      <div class="field"><label>Название</label><input class="inp" id="f_name" placeholder="Флаер для клиентов" /></div>
+    </div>
+    <div class="field"><label>Описание материала</label><input class="inp" id="f_desc" placeholder="Что это за материал…" /></div>
+    <div class="grid2">
+      <div class="field"><label>Город</label><select class="fselect" id="f_city"></select></div>
+      <div class="field"><label>Вид материала</label><select class="fselect" id="f_type"></select></div>
+    </div>
+    <button class="btn btn-primary" id="createSubmit" style="width:100%;justify-content:center;margin-top:6px">Создать ссылку</button>
+  </div>
+</div>
+
+<!-- Stats modal -->
+<div class="overlay" id="statsOverlay">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h2 id="st_name">Аналитика</h2><div class="msub" id="st_url">—</div></div>
+      <button class="close" data-close="statsOverlay">✕</button>
+    </div>
+    <div class="range">
+      <label>Период:</label>
+      <input type="date" id="st_from" /><span style="color:var(--faint)">→</span><input type="date" id="st_to" />
+      <button class="btn btn-ghost" id="st_apply" style="height:40px">Применить</button>
+    </div>
+    <div class="stat-cards">
+      <div class="scard accent"><div class="l">Всего переходов</div><div class="v" id="st_total">0</div></div>
+      <div class="scard"><div class="l">Среднее в день</div><div class="v" id="st_avg">0</div></div>
+      <div class="scard"><div class="l">Дней в периоде</div><div class="v" id="st_days">0</div></div>
+    </div>
+    <div class="chart-box"><div class="chart" id="st_chart"></div></div>
+    <div class="breakdowns" id="st_breakdowns"></div>
+  </div>
+</div>
+
+<!-- QR modal -->
+<div class="overlay" id="qrOverlay">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-head"><div><h2 id="qr_title">QR-код</h2><div class="msub" id="qr_url">—</div></div>
+      <button class="close" data-close="qrOverlay">✕</button></div>
+    <div class="qr-big" id="qr_big"></div>
+    <div class="qr-fmt">Формат: <b>SVG (вектор)</b> — масштабируется без потери качества для печати</div>
+    <div style="display:flex;gap:10px">
+      <a class="btn btn-primary" id="qr_svg" style="flex:1;justify-content:center" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+        Скачать SVG
+      </a>
+      <a class="btn btn-ghost" id="qr_png" style="justify-content:center;width:84px" download>PNG</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="tdot"></span><span id="toastTxt"></span></div>
+<script src="/app.js"></script>
+</body>
+</html>
