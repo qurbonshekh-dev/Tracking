@@ -1,0 +1,16 @@
+{
+  "name": "jura-links",
+  "version": "1.0.0",
+  "description": "Сервис коротких ссылок с QR-кодами и аналитикой переходов",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "seed": "node --experimental-sqlite seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ua-parser-js": "^1.0.39"
+  }
+}
