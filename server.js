@@ -195,7 +195,7 @@ app.get('/api/stats/:slug', auth, (req, res) => {
 // =========================================================================
 app.use(express.static(join(__dirname, 'public')));
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  Jura Links запущен`);
   console.log(`  Админка:        ${BASE_URL}/`);
   console.log(`  Короткие ссылки: ${BASE_URL}/r/<slug>`);
